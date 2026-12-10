@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two-vertex edge is included. Orders zero and one and edgeless graphs are excluded. Disconnected graphs with a nonempty edge set remain eligible.",
+      "clause": "graph-domain",
+      "conclusion": "The comparison applies to every graph in this domain at a shared admissible positive real field, with the edge count allowed to vary.",
+      "definitions": "SimpleGraph supplies a symmetric irreflexive adjacency relation, its real adjacency matrix has zero diagonal and binary entries, and edgeFinset.card counts unordered edges.",
+      "dependencies": "The finite decidability instance computes the adjacency and edge data and exists for every finite simple graph by classical decidability.",
+      "hypotheses": "The implication guards 2 ≤ n and G.edgeSet.Nonempty give N ≥ 2 and M ≥ 1, keeping N/M defined.",
+      "nonvacuity": "The star S₂ at h = 1 has one edge and satisfies both active-domain tests.",
+      "quantifiers": "The natural number n and the graph G on Fin n are universally quantified, so relabeling covers every graph of the required order.",
+      "scope_and_credit": "The conventions are from the paper’s §II.A. Claim 1(i) fixes the vertex count and protocol parameters and permits the edge count to vary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Summing at a repeated eigenvalue gives the squared norm of the projection of the all-ones vector onto that eigenspace. A vanishing overlap contributes zero.",
+      "clause": "spectral-basis-and-overlaps",
+      "conclusion": "For each eigenvalue, the coefficients multiplying its mode energy reproduce the squared overlaps of equation (11).",
+      "definitions": "The real symmetric adjacency matrix is Hermitian. Its eigenvectorBasis is paired with its indexed eigenvalues, and the squared coordinate sum is the squared Euclidean inner product with the all-ones vector.",
+      "dependencies": "The representation relies on Mathlib’s Hermitian eigendata with matching eigenvalue and eigenvector indexing.",
+      "hypotheses": "The real orthonormal basis comes from matrix symmetry for the chosen simple graph, with every weighted term evaluated at the same field h.",
+      "nonvacuity": "The two-vertex edge has an orthonormal adjacency eigenbasis and its active eigenvector has zero coordinate sum. Such modes remain defined and eligible.",
+      "quantifiers": "The mode and vertex indices each range over Fin n. The mode sum includes one term per basis vector, with repeated eigenvalues counted with multiplicity.",
+      "scope_and_credit": "Section II.A and equation (11) of Sarkis et al. provide the spectral conventions. The paired finite sums give the basis-independent value needed for equation (16).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a mode threshold Eₖ = 0 its contribution is zero, as is every positive mode, in agreement with the strict negative test.",
+      "clause": "mode-energies",
+      "conclusion": "Active modes contribute their signed energy to the denominator and their signed energy times the squared overlap to the numerator.",
+      "definitions": "The real mode energy is N/M times the indexed eigenvalue plus h. The minimum with zero retains precisely the negative energies in the sums.",
+      "dependencies": "The real coercions of n and the edge count preserve the scaling N/M in equation (14). The field is added to every eigenvalue after scaling.",
+      "hypotheses": "The graph has an edge so M is positive. The graph’s adjacency eigenvalue and the given positive field jointly determine whether the mode is active.",
+      "nonvacuity": "At N = 2 and h = 1 the graph with one edge has a mode of energy −1 and a mode of energy 3, exercising both branches.",
+      "quantifiers": "For every admitted graph and shared real h, the energy calculation runs over every one of the n adjacency modes.",
+      "scope_and_credit": "The shift and strict activity test come from equation (14) of Sarkis et al. The finite minimum is an equivalent summation representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When no mode is negative the sum is zero, so the implication leaves the ratio comparison outside its domain. Zero modes do not satisfy the test.",
+      "clause": "nonempty-active-domain",
+      "conclusion": "The division defining the ratio occurs on a domain where the graph denominator is strictly negative.",
+      "definitions": "The activeEnergySum is the sum of min(Eₖ, 0). Each term is nonpositive and the sum is negative exactly when at least one mode is negative.",
+      "dependencies": "The sign equivalence follows from finiteness and the nonpositive summands. Appendix A records the negative denominator on a nonempty active sector.",
+      "hypotheses": "The graph-side assumption is K₋^G(h) nonempty. The star has its own active-domain guard through the strict upper bound on the shared field.",
+      "nonvacuity": "The star S₂ and G = S₂ at h = 1 give denominator −1, so this hypothesis permits a concrete instance.",
+      "quantifiers": "For every graph and common field the activity guard tests the finite sum over all of that graph’s clipped mode energies.",
+      "scope_and_credit": "Equation (16) uses the sum of negative energies as denominator. The Lean sign guard makes that printed ratio’s domain explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modes with energy zero or positive energy have zero clipped energy. A sole active mode gives its own squared overlap even when that overlap vanishes.",
+      "clause": "spectral-ratio",
+      "conclusion": "The quotient matches equation (16) and gives its energy-weighted mean of the squared overlaps. The target compares that quotient directly.",
+      "definitions": "The numerator is the sum of squared coordinate sums times the clipped mode energies, and the divisor is the sum of those clipped energies.",
+      "dependencies": "The numerator and denominator share the same adjacency matrix, eigenvalue order, field and clipping convention.",
+      "hypotheses": "On the graph’s active domain the divisor is strictly negative. This makes the ratios of individual active energies to their sum positive.",
+      "nonvacuity": "For the two-vertex star at h = 1 the denominator is −1 and the numerator is zero, so the quotient is defined and equal to zero.",
+      "quantifiers": "The ratio is formed for each graph and common h with at least one negative-energy mode, using finite sums indexed by every adjacency mode.",
+      "scope_and_credit": "Equation (16) defines this spectral objective, and Observation 1 identifies the weights in equation (22). The least-energy overlap in equation (24) is a separate objective.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At h = n/√(n−1) the star’s negative mode reaches zero and its ratio is outside the stated domain. The h = 0 case is covered separately in the paper.",
+      "clause": "common-field-and-star-range",
+      "conclusion": "The Lean bound h < n/√(n−1), with the positive-field guard and the graph-side activity guard, implements both displayed domain conditions.",
+      "definitions": "S_N is the graph K_{1,N−1}. Its adjacency eigenvalues are ±√(N−1), together with zeros for the remaining modes.",
+      "dependencies": "The numerical field endpoint follows from the star spectrum and N/(N−1) scaling in Observation 2. The real square root has a positive argument here.",
+      "hypotheses": "For N ≥ 2 the star edge count is N−1, making its lowest mode energy h − N/√(N−1). The theorem requires h > 0 and this energy strictly negative.",
+      "nonvacuity": "For every n ≥ 2, G = S_N and half the positive upper endpoint meet both active-domain conditions.",
+      "quantifiers": "The theorem quantifies one real h for both G and the star on the same n vertices. The implication is restricted to their common active domain.",
+      "scope_and_credit": "Observation 2 provides the star’s active range. The target takes the positive-field part of §III.C and uses the common field fixed in Claim 1(i).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak comparison permits ties and yields the benchmark zero at n = 2. The positive interval excludes both zero and the star’s inactive threshold.",
+      "clause": "comparison-and-direction",
+      "conclusion": "The frozen proposition asserts powerRatio G h ≤ n/2 − √(n−1). A refutation would require an admissible graph and field with strictly larger ratio.",
+      "definitions": "On its active positive-field range the star has a single contributing mode and its ratio equals n/2 − √(n−1), the value in equation (23).",
+      "dependencies": "Observation 2 substitutes the star’s known ratio into the conclusion. The graph-side ratio is given by the three definitions above the target.",
+      "hypotheses": "The graph and star each have a strictly negative mode on the chosen domain, so the numerical right-hand side is the defined star ratio.",
+      "nonvacuity": "Taking the star itself at any field strictly inside its active positive interval gives equality.",
+      "quantifiers": "For all n, all simple graphs on Fin n with an edge, and each shared admissible positive h, the proposition asks for one upper comparison.",
+      "scope_and_credit": "The affirmative direction is the positive-field equation (16) reading of Claim 1(i) by Sarkis, Prośniak, Nigro and Tkatchenko. Claim 1(ii) concerns a time supremum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero prefactor would trivialize comparison of the printed coefficients. The positive-field target uses the ratio itself and keeps only fields where both ratios exist.",
+      "clause": "printed-spectral-objective",
+      "conclusion": "The target fixes the inequality for the printed ratio in equation (16). Equation (2) uses half the full many-body spectral width, a distinct normalization at positive field.",
+      "definitions": "Equations (15) and (16) in the cited version express the printed leading term as t times Lκ² times R_G(h).",
+      "dependencies": "The comparison is bound to equations (14)–(16), Observation 2 and Appendix A. The Hamiltonian’s normalization in equation (2) is outside the frozen spectral assertion.",
+      "hypotheses": "A fixed positive integer L and nonzero real κ give a strictly positive common coefficient Lκ², which preserves the direction when comparing the printed coefficient.",
+      "nonvacuity": "A protocol with L = 1 and κ = 1 supplies a positive common prefactor. The star at h = 1 for n = 2 supplies a valid graph and field.",
+      "quantifiers": "Claim 1(i) fixes N, L, h, the bath frequencies and the coupling while the choice of graph varies. The frozen formula quantifies the remaining spectral parameters.",
+      "scope_and_credit": "The proposal credits the four arXiv v1 authors, records Theorem 1 for zero field and credits their positive-field star calculation and family-specific results.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0458e1eae6acf990eaffdc3551875f7ba58c1aeb5973e5ceb5e727c1995dd905",
+  "repository": "lean4human/L4H-20261210-063821-830B-star-optimality-positive-field-early-time-charging",
+  "reviewer_operation": "site-review--AVnmu6Ps5VsrRhYkGB7h3yRWwKD47Ypk06ZyTDGXCg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s Original statement, Definitions and assumptions, and Source or original work cover the graph domain, matched adjacency eigendata, strict negative energies, quotient, common real field, the star interval, and the upper comparison. Every substantive clause has an exact frozen README and Target substring. Equation (16) fixes the reviewed normalization, with equation (23) providing the star value, and the paper’s zero-field theorem and least-energy-overlap conjecture cover separate scopes.",
+  "source_digest": "db9672f502c557bcc72d2e5bc63570cd02ac7b995b211fb44a127029cc7fc29e",
+  "target_id": "proposition"
+}
