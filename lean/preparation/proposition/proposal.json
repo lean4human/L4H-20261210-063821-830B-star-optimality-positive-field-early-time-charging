@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 2$ and let $G$ be any simple undirected unweighted graph on $N$ vertices with $M\\ge 1$ edges.",
+      "id": "graph-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (h : ℝ),\n    2 ≤ n → G.edgeSet.Nonempty → 0 < h →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(u_k)_{k=1}^N$ be an orthonormal eigenbasis of its adjacency matrix with eigenvalues $(\\varepsilon_k)_{k=1}^N$, counted with multiplicity. Let $\\mathbf{1}$ be the all-ones vector,",
+      "id": "spectral-basis-and-overlaps",
+      "lean_fragment": "  let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix\n  (∑ k : Fin n, (∑ j : Fin n, (⇑(hA.eigenvectorBasis k)) j) ^ 2 *\n      BatteryPositiveField.activeModeEnergy G h k) / BatteryPositiveField.activeEnergySum G h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the mode energies, squared overlaps and active set by\n$$\nE_k^G(h)=\\frac{N}{M}\\varepsilon_k+h,\\qquad\nw_k=(\\mathbf{1}^{\\mathsf T}u_k)^2,\\qquad\nK_-^G(h)=\\{k:E_k^G(h)<0\\}.\n$$",
+      "id": "mode-energies",
+      "lean_fragment": "noncomputable def BatteryPositiveField.activeModeEnergy {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (h : ℝ) (k : Fin n) : ℝ :=\n  let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix\n  min (((n : ℝ) / (G.edgeFinset.card : ℝ)) * hA.eigenvalues k + h) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $K_-^G(h)\\ne\\varnothing$, define the spectral ratio in equation (16) by",
+      "id": "nonempty-active-domain",
+      "lean_fragment": "    BatteryPositiveField.activeEnergySum G h < 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $K_-^G(h)\\ne\\varnothing$, define the spectral ratio in equation (16) by\n$$\nR_G(h)=\n\\frac{\\sum_{k\\in K_-^G(h)}w_k E_k^G(h)}\n     {\\sum_{k\\in K_-^G(h)}E_k^G(h)}.\n$$",
+      "id": "spectral-ratio",
+      "lean_fragment": "noncomputable def BatteryPositiveField.powerRatio {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (h : ℝ) : ℝ :=\n  let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix\n  (∑ k : Fin n, (∑ j : Fin n, (⇑(hA.eigenvectorBasis k)) j) ^ 2 *\n      BatteryPositiveField.activeModeEnergy G h k) / BatteryPositiveField.activeEnergySum G h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_N=K_{1,N-1}$ be the star. Its active set is nonempty for $0<h<N/\\sqrt{N-1}$. For every $N$, $G$ and $h$ as above with $0<h<N/\\sqrt{N-1}$ and $K_-^G(h)\\ne\\varnothing$, does the star maximize the ratio in the sense that",
+      "id": "common-field-and-star-range",
+      "lean_fragment": "    2 ≤ n → G.edgeSet.Nonempty → 0 < h →\n    h < (n : ℝ) / Real.sqrt ((n : ℝ) - 1) →\n    BatteryPositiveField.activeEnergySum G h < 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_N=K_{1,N-1}$ be the star. Its active set is nonempty for $0<h<N/\\sqrt{N-1}$. For every $N$, $G$ and $h$ as above with $0<h<N/\\sqrt{N-1}$ and $K_-^G(h)\\ne\\varnothing$, does the star maximize the ratio in the sense that\n$$\nR_G(h)\\le R_{S_N}(h)=\\frac{N}{2}-\\sqrt{N-1}\\,?\n$$",
+      "id": "comparison-and-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (h : ℝ),\n    2 ≤ n → G.edgeSet.Nonempty → 0 < h →\n    h < (n : ℝ) / Real.sqrt ((n : ℝ) - 1) →\n    BatteryPositiveField.activeEnergySum G h < 0 →\n    BatteryPositiveField.powerRatio G h ≤ (n : ℝ) / 2 - Real.sqrt ((n : ℝ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sarkis, Prośniak, Nigro and Tkatchenko, Star Topology Optimizes the Charging Power of Quantum Batteries, arXiv:2603.10853v1, §II.C, Claim 1(i), p. 3. This question takes the positive-field case in §III.C and uses the spectral ratio in equation (16). When the other protocol parameters are fixed with $L\\ge 1$ and $\\kappa\\ne 0$, equation (15) assigns this ratio the graph-independent prefactor $L\\kappa^2$ in the leading term. Theorem 1 treats $h=0$. Observation 2 evaluates the star for $0<h<N/\\sqrt{N-1}$.",
+      "id": "printed-spectral-objective",
+      "lean_fragment": "/-- Claim 1(i) for positive local fields in the spectral formulation of equation (16).\nObservation 2 gives the star's active range and its unchanged ratio throughout that range. -/",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-108e9f99bff5d1698c74d9242f9ce6fd8a946de9",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the positive-field equation (16) comparison for every simple unweighted graph with an edge and substitutes the explicit star value from Observation 2.",
+      "credit": "Matthieu Sarkis, Oskar A. Prośniak, Samuel Nigro and Alexandre Tkatchenko state Claim 1(i) in arXiv:2603.10853v1. Their Theorem 1 covers zero field, Observation 2 evaluates the star, and §III.C treats particular graph families.",
+      "motivation": "A positive local field shifts the adjacency-mode energies and changes which modes enter the early-time spectral ratio. The question tests whether the star keeps its optimal value across the common active domain.",
+      "statement": "Define the mode energies, squared overlaps and active set by\n$$\nE_k^G(h)=\\frac{N}{M}\\varepsilon_k+h,\\qquad\nw_k=(\\mathbf{1}^{\\mathsf T}u_k)^2,\\qquad\nK_-^G(h)=\\{k:E_k^G(h)<0\\}.\n$$\nFor $K_-^G(h)\\ne\\varnothing$, define the spectral ratio in equation (16) by\n$$\nR_G(h)=\n\\frac{\\sum_{k\\in K_-^G(h)}w_k E_k^G(h)}\n     {\\sum_{k\\in K_-^G(h)}E_k^G(h)}.\n$$\n\nLet $S_N=K_{1,N-1}$ be the star. Its active set is nonempty for $0<h<N/\\sqrt{N-1}$. For every $N$, $G$ and $h$ as above with $0<h<N/\\sqrt{N-1}$ and $K_-^G(h)\\ne\\varnothing$, does the star maximize the ratio in the sense that\n$$\nR_G(h)\\le R_{S_N}(h)=\\frac{N}{2}-\\sqrt{N-1}\\,?\n$$",
+      "title": "Sarkis–Prośniak–Nigro–Tkatchenko star optimality for early-time charging at positive local field"
+    },
+    "zh": {
+      "contribution": "形式化对任意至少有一条边的有限无向无权简单图取论文式 (16) 的谱比值，在相同正场下以观察 2 给出的星图显式值为上界。",
+      "credit": "原断言 1(i) 出自 Matthieu Sarkis、Oskar A. Prośniak、Samuel Nigro 和 Alexandre Tkatchenko 的 arXiv:2603.10853v1。定理 1 证明零场情形，观察 2 求出星图取值，第 III.C 节证明若干图族的部分结果。",
+      "motivation": "正局域场平移邻接模态的能量，改变参与式 (16) 加权平均的活跃模态。本题考察在两张图的活跃集合均非空时，星图是否仍给出最大的谱比值。",
+      "statement": "定义模式能量、平方重叠及活跃模式集合\n$$\nE_k^G(h)=\\frac{N}{M}\\varepsilon_k+h,\\qquad\nw_k=(\\mathbf{1}^{\\mathsf T}u_k)^2,\\qquad\nK_-^G(h)=\\{k:E_k^G(h)<0\\}.\n$$\n当 $K_-^G(h)\\ne\\varnothing$ 时，式 (16) 的谱比值为\n$$\nR_G(h)=\n\\frac{\\sum_{k\\in K_-^G(h)}w_k E_k^G(h)}\n     {\\sum_{k\\in K_-^G(h)}E_k^G(h)}.\n$$\n\n设 $S_N=K_{1,N-1}$ 为星图。当 $0<h<N/\\sqrt{N-1}$ 时，星图的活跃模式集合非空。对所有满足上述条件且有 $0<h<N/\\sqrt{N-1}$、$K_-^G(h)\\ne\\varnothing$ 的 $N$、$G$ 和 $h$，星图是否使这个比值达到最大，即是否总有\n$$\nR_G(h)\\le R_{S_N}(h)=\\frac{N}{2}-\\sqrt{N-1}\\,?\n$$",
+      "title": "Sarkis–Prośniak–Nigro–Tkatchenko 的正局域场早期充电星图最优性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-063821-830B-star-optimality-positive-field-early-time-charging",
+  "review_scope": {
+    "boundary_cases": "An energy exactly zero contributes zero and is inactive. The star’s upper field endpoint would make its denominator zero and is excluded. The weak inequality includes equality and n = 2 is included.",
+    "correspondence": {
+      "conclusion": "The frozen proposition compares the graph’s ratio to n/2 − √(n−1) by a weak upper inequality. Equation (23) gives that full star ratio in the comparison interval.",
+      "correspondence": "The clipped sum retains precisely the signed contributions of the negative sector. The square of the eigenvector coordinate sum is the weight in equation (11), and the graph-side sign guard guarantees the divisor in equation (16) is nonzero.",
+      "definitions": "A simple graph gives a real symmetric adjacency matrix, an orthonormal eigenbasis and squared uniform overlaps. Each clipped mode energy is the minimum of its shifted energy and zero.",
+      "hypotheses": "The theorem quantifies n ≥ 2, a graph on Fin n with a nonempty edge set, and one positive real h below the star threshold, with a strictly negative graph energy sum.",
+      "reviewer": "site-review--AVnmu6Ps5VsrRhYkGB7h3yRWwKD47Ypk06ZyTDGXCg",
+      "scope": "The review is of the printed equation (16) objective at positive field. Equation (2) uses half the full spectral width as its normalization. The zero-field result, the time supremum and the least-energy overlap have their own source coordinates.",
+      "source_statement": "arXiv:2603.10853v1 §II.C Claim 1(i) and §III.A equations (14)–(16), restricted to the positive-field common active domain specified using §III.C Observation 2 and Appendix A."
+    },
+    "dependencies": "The Lean target imports Mathlib and uses its finite graph and real Hermitian matrix definitions. The paper dependencies are equations (11), (14)–(16), (23) and Appendix A.",
+    "domains": "The graph is finite, simple, undirected and unweighted, with at least one edge. The common positive real field must lie in the active domain of both graphs. The edge count may vary and connectivity is unrestricted.",
+    "nonvacuity": "At n = 2 take the single-edge graph and h = 1. Both energies are −1 and 3, the negative sum is −1 and the ratio equals the star bound 0.",
+    "preparer": "site-publication-108e9f99bff5d1698c74d9242f9ce6fd8a946de9",
+    "reviewer": "site-review--AVnmu6Ps5VsrRhYkGB7h3yRWwKD47Ypk06ZyTDGXCg",
+    "source_sha256": "db9672f502c557bcc72d2e5bc63570cd02ac7b995b211fb44a127029cc7fc29e",
+    "target_digest": "97e93d1e1e89ffc0482234a5bfb6573cbec9c5667d486d97da76cc09dcdf8d88"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthieu Sarkis",
+      "Oskar A. Prośniak",
+      "Samuel Nigro",
+      "Alexandre Tkatchenko"
+    ],
+    "locator": "arXiv:2603.10853v1, §II.C, Claim 1(i), p. 3. Positive field $h>0$ in §III.C, pp. 4–5, with the spectral ratio from equation (16) and the star domain from Observation 2.",
+    "path": "README.md",
+    "prior_credit": "Sarkis, Prośniak, Nigro and Tkatchenko prove the zero-field case in Theorem 1 and compute $R_{S_N}(h)=N/2-\\sqrt{N-1}$ on the star's active positive-field interval in Observation 2. Proposition 2 and Corollary 2 give the ingredients for the comparison within the complete bipartite family.",
+    "revision": "108e9f99bff5d1698c74d9242f9ce6fd8a946de9",
+    "sha256": "db9672f502c557bcc72d2e5bc63570cd02ac7b995b211fb44a127029cc7fc29e"
+  },
+  "source_digest": "db9672f502c557bcc72d2e5bc63570cd02ac7b995b211fb44a127029cc7fc29e",
+  "sources": {
+    "README.md": {
+      "sha256": "db9672f502c557bcc72d2e5bc63570cd02ac7b995b211fb44a127029cc7fc29e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators\n\n\n/-- The negative part of the mode energy in equation (14), written as a nonpositive number. -/\nnoncomputable def BatteryPositiveField.activeModeEnergy {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (h : ℝ) (k : Fin n) : ℝ :=\n  let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix\n  min (((n : ℝ) / (G.edgeFinset.card : ℝ)) * hA.eigenvalues k + h) 0\n\n/-- The denominator of equation (16) is negative exactly when a mode is active. -/\nnoncomputable def BatteryPositiveField.activeEnergySum {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (h : ℝ) : ℝ :=\n  ∑ k, BatteryPositiveField.activeModeEnergy G h k\n\n/-- The spectral ratio in equation (16), used on its nonzero-denominator domain. -/\nnoncomputable def BatteryPositiveField.powerRatio {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (h : ℝ) : ℝ :=\n  let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix\n  (∑ k : Fin n, (∑ j : Fin n, (⇑(hA.eigenvectorBasis k)) j) ^ 2 *\n      BatteryPositiveField.activeModeEnergy G h k) / BatteryPositiveField.activeEnergySum G h\n\n\n/-- Claim 1(i) for positive local fields in the spectral formulation of equation (16).\nObservation 2 gives the star's active range and its unchanged ratio throughout that range. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (h : ℝ),\n    2 ≤ n → G.edgeSet.Nonempty → 0 < h →\n    h < (n : ℝ) / Real.sqrt ((n : ℝ) - 1) →\n    BatteryPositiveField.activeEnergySum G h < 0 →\n    BatteryPositiveField.powerRatio G h ≤ (n : ℝ) / 2 - Real.sqrt ((n : ℝ) - 1)\n",
+    "state": "preparing",
+    "target_digest": "97e93d1e1e89ffc0482234a5bfb6573cbec9c5667d486d97da76cc09dcdf8d88"
+  },
+  "target_id": "proposition"
+}
