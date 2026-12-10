@@ -24,6 +24,30 @@
           "value": "固定的正局域场会移动模式能量并改变活跃模式集合。本题考察星图在这种情形下是否仍使早期充电的谱系数达到最大。"
         }
       },
+      "review": {
+        "boundary_cases": "An energy exactly zero contributes zero and is inactive. The star’s upper field endpoint would make its denominator zero and is excluded. The weak inequality includes equality and n = 2 is included.",
+        "correspondence": {
+          "conclusion": "The frozen proposition compares the graph’s ratio to n/2 − √(n−1) by a weak upper inequality. Equation (23) gives that full star ratio in the comparison interval.",
+          "correspondence": "The clipped sum retains precisely the signed contributions of the negative sector. The square of the eigenvector coordinate sum is the weight in equation (11), and the graph-side sign guard guarantees the divisor in equation (16) is nonzero.",
+          "definitions": "A simple graph gives a real symmetric adjacency matrix, an orthonormal eigenbasis and squared uniform overlaps. Each clipped mode energy is the minimum of its shifted energy and zero.",
+          "hypotheses": "The theorem quantifies n ≥ 2, a graph on Fin n with a nonempty edge set, and one positive real h below the star threshold, with a strictly negative graph energy sum.",
+          "reviewer": "site-review--AVnmu6Ps5VsrRhYkGB7h3yRWwKD47Ypk06ZyTDGXCg",
+          "scope": "The review is of the printed equation (16) objective at positive field. Equation (2) uses half the full spectral width as its normalization. The zero-field result, the time supremum and the least-energy overlap have their own source coordinates.",
+          "source_statement": "arXiv:2603.10853v1 §II.C Claim 1(i) and §III.A equations (14)–(16), restricted to the positive-field common active domain specified using §III.C Observation 2 and Appendix A."
+        },
+        "dependencies": "The Lean target imports Mathlib and uses its finite graph and real Hermitian matrix definitions. The paper dependencies are equations (11), (14)–(16), (23) and Appendix A.",
+        "domains": "The graph is finite, simple, undirected and unweighted, with at least one edge. The common positive real field must lie in the active domain of both graphs. The edge count may vary and connectivity is unrestricted.",
+        "evidence": {
+          "audit_sha256": "db88fdb545fe722e8efefc95bc1d5823b2e1658786e2179f35986d963f4a7fbb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0458e1eae6acf990eaffdc3551875f7ba58c1aeb5973e5ceb5e727c1995dd905"
+        },
+        "nonvacuity": "At n = 2 take the single-edge graph and h = 1. Both energies are −1 and 3, the negative sum is −1 and the ratio equals the star bound 0.",
+        "preparer": "site-publication-108e9f99bff5d1698c74d9242f9ce6fd8a946de9",
+        "reviewer": "site-review--AVnmu6Ps5VsrRhYkGB7h3yRWwKD47Ypk06ZyTDGXCg",
+        "source_sha256": "db9672f502c557bcc72d2e5bc63570cd02ac7b995b211fb44a127029cc7fc29e",
+        "target_digest": "97e93d1e1e89ffc0482234a5bfb6573cbec9c5667d486d97da76cc09dcdf8d88"
+      },
       "source": {
         "authors": [
           "Matthieu Sarkis",
@@ -37,7 +61,7 @@
         "revision": "108e9f99bff5d1698c74d9242f9ce6fd8a946de9",
         "sha256": "db9672f502c557bcc72d2e5bc63570cd02ac7b995b211fb44a127029cc7fc29e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "97e93d1e1e89ffc0482234a5bfb6573cbec9c5667d486d97da76cc09dcdf8d88"
     }
   }
