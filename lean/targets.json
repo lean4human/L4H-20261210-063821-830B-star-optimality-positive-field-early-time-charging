@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063821-830B-star-optimality-positive-field-early-time-charging",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the mode energies, squared overlaps and active set by\n$$\nE_k^G(h)=\\frac{N}{M}\\varepsilon_k+h,\\qquad\nw_k=(\\mathbf{1}^{\\mathsf T}u_k)^2,\\qquad\nK_-^G(h)=\\{k:E_k^G(h)<0\\}.\n$$\nFor $K_-^G(h)\\ne\\varnothing$, define the spectral ratio in equation (16) by\n$$\nR_G(h)=\n\\frac{\\sum_{k\\in K_-^G(h)}w_k E_k^G(h)}\n     {\\sum_{k\\in K_-^G(h)}E_k^G(h)}.\n$$\n\nLet $S_N=K_{1,N-1}$ be the star. Its active set is nonempty for $0<h<N/\\sqrt{N-1}$. For every $N$, $G$ and $h$ as above with $0<h<N/\\sqrt{N-1}$ and $K_-^G(h)\\ne\\varnothing$, does the star maximize the ratio in the sense that\n$$\nR_G(h)\\le R_{S_N}(h)=\\frac{N}{2}-\\sqrt{N-1}\\,?\n$$",
+          "title": "Sarkis–Prośniak–Nigro–Tkatchenko star optimality for early-time charging at positive local field",
+          "value": "The comparison asks whether the star still maximizes the leading spectral charging coefficient when a fixed positive field shifts the mode energies and changes the active modes."
+        },
+        "zh": {
+          "statement": "定义模式能量、平方重叠及活跃模式集合\n$$\nE_k^G(h)=\\frac{N}{M}\\varepsilon_k+h,\\qquad\nw_k=(\\mathbf{1}^{\\mathsf T}u_k)^2,\\qquad\nK_-^G(h)=\\{k:E_k^G(h)<0\\}.\n$$\n当 $K_-^G(h)\\ne\\varnothing$ 时，式 (16) 的谱比值为\n$$\nR_G(h)=\n\\frac{\\sum_{k\\in K_-^G(h)}w_k E_k^G(h)}\n     {\\sum_{k\\in K_-^G(h)}E_k^G(h)}.\n$$\n\n设 $S_N=K_{1,N-1}$ 为星图。当 $0<h<N/\\sqrt{N-1}$ 时，星图的活跃模式集合非空。对所有满足上述条件且有 $0<h<N/\\sqrt{N-1}$、$K_-^G(h)\\ne\\varnothing$ 的 $N$、$G$ 和 $h$，星图是否使这个比值达到最大，即是否总有\n$$\nR_G(h)\\le R_{S_N}(h)=\\frac{N}{2}-\\sqrt{N-1}\\,?\n$$",
+          "title": "Sarkis–Prośniak–Nigro–Tkatchenko 的正局域场早期充电星图最优性问题",
+          "value": "固定的正局域场会移动模式能量并改变活跃模式集合。本题考察星图在这种情形下是否仍使早期充电的谱系数达到最大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthieu Sarkis",
+          "Oskar A. Prośniak",
+          "Samuel Nigro",
+          "Alexandre Tkatchenko"
+        ],
+        "locator": "arXiv:2603.10853v1, §II.C, Claim 1(i), p. 3. Positive field $h>0$ in §III.C, pp. 4–5, with the spectral ratio from equation (16) and the star domain from Observation 2.",
+        "path": "README.md",
+        "prior_credit": "Sarkis, Prośniak, Nigro and Tkatchenko prove the zero-field case in Theorem 1 and compute $R_{S_N}(h)=N/2-\\sqrt{N-1}$ on the star's active positive-field interval in Observation 2. Proposition 2 and Corollary 2 give the ingredients for the comparison within the complete bipartite family.",
+        "revision": "108e9f99bff5d1698c74d9242f9ce6fd8a946de9",
+        "sha256": "db9672f502c557bcc72d2e5bc63570cd02ac7b995b211fb44a127029cc7fc29e"
+      },
+      "state": "preparing",
+      "target_digest": "97e93d1e1e89ffc0482234a5bfb6573cbec9c5667d486d97da76cc09dcdf8d88"
+    }
+  }
 }
